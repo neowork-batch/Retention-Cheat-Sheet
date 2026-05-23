@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch — Retention Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0F0C0C;
+    --white: #F0F1F4;
+    --sunset: #FF5F00;
+    --ocean: #4F97FC;
+    --cosmo: #FF93D3;
+    --lime: #00DF00;
+    --gold: #FFCA00;
+    --gold-tint: #FFF3B0;
+    --ocean-tint: #D6E9FF;
+    --cosmo-tint: #FFE0F3;
+    --lime-tint: #C8FFB0;
+    --sunset-tint: #FFD9C0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--white);
+    font-family: 'Mulish', sans-serif;
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--black);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .header .badge {
+    background: var(--gold);
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--gold);
+    padding: 40px 32px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '★';
+    position: absolute;
+    right: 60px; top: 20px;
+    font-size: 80px;
+    color: var(--black);
+    opacity: 0.08;
+  }
+  .hero::after {
+    content: '★';
+    position: absolute;
+    left: 20px; bottom: -10px;
+    font-size: 50px;
+    color: var(--black);
+    opacity: 0.08;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--black);
+    max-width: 480px;
+  }
+  .hero p {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    opacity: 0.6;
+    letter-spacing: 0.5px;
+  }
+
+  /* Main layout */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.4;
+    margin-bottom: 16px;
+    margin-top: 36px;
+  }
+
+  /* Cards grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 20px 18px;
+    border: 2px solid transparent;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15,12,12,0.10);
+  }
+
+  .card.sunset  { border-color: var(--sunset); }
+  .card.ocean   { border-color: var(--ocean); }
+  .card.cosmo   { border-color: var(--cosmo); }
+  .card.lime    { border-color: var(--lime); }
+  .card.gold    { border-color: var(--gold); }
+  .card.black   { border-color: var(--black); }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+  .sunset  .card-tag { background: var(--sunset-tint); }
+  .ocean   .card-tag { background: var(--ocean-tint); }
+  .cosmo   .card-tag { background: var(--cosmo-tint); }
+  .lime    .card-tag { background: var(--lime-tint); }
+  .gold    .card-tag { background: var(--gold-tint); }
+  .black   .card-tag { background: #e8e8e8; }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: var(--black);
+  }
+
+  .card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 10px;
+  }
+
+  .card .hook {
+    font-weight: 700;
+    color: var(--black);
+    font-size: 13px;
+  }
+
+  .checklist {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .checklist span {
+    background: var(--white);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    color: var(--black);
+  }
+
+  /* Closing scripts */
+  .scripts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .script-card {
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+  }
+  .script-card.hesitant { background: var(--ocean-tint); }
+  .script-card.after    { background: var(--lime-tint); }
+  .script-card.no       { background: var(--cosmo-tint); }
+
+  .script-card .script-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .script-card blockquote {
+    font-size: 13px;
+    line-height: 1.65;
+    font-style: italic;
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  /* Pricing callout */
+  .pricing-callout {
+    background: var(--black);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    color: var(--white);
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .pricing-callout .price-badge {
+    background: var(--gold);
+    color: var(--black);
+    border-radius: 16px;
+    padding: 16px 22px;
+    text-align: center;
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+  .price-badge .amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--black);
+  }
+  .price-badge .period {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--black);
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+  .pricing-callout .price-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+  .pricing-callout .price-details p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--white);
+    opacity: 0.8;
+  }
+  .pricing-callout .price-details .math {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--lime);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--black);
+    opacity: 0.3;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="logo">batch</span>
+  <span class="badge">Internal Use Only</span>
+</div>
+
+<div class="hero">
+  <h1>How to Explain the Value on Every Call</h1>
+  <p>Batch Partner Success · Retention Cheat Sheet</p>
+</div>
+
+<div class="container">
+
+  <!-- Talking Points -->
+  <div class="section-label">What to say for each feature</div>
+  <div class="cards-grid">
+
+    <div class="card sunset">
+      <span class="card-tag">Profile</span>
+      <h2>Partner Page Completion</h2>
+      <p class="hook">Think of it like a storefront — if the window is empty, people walk past.</p>
+      <p>Complete profiles convert significantly better. Logo, About, social links, contact info build instant trust before a guest ever sees a listing.</p>
+      <div class="checklist">
+        <span>Logo</span>
+        <span>About section</span>
+        <span>IG / FB / TikTok</span>
+        <span>Phone & website</span>
+      </div>
+    </div>
+
+    <div class="card ocean">
+      <span class="card-tag">Media</span>
+      <h2>Video in Listing</h2>
+      <p class="hook">Photos show. Videos sell.</p>
+      <p>Guests comparing options stop on listings with video. Authentic, in-the-moment footage converts better than professional shoots — it feels real.</p>
+      <p>Zero effort: just send the video in this thread. We handle the upload.</p>
+      <div class="checklist">
+        <span>Real event footage</span>
+        <span>Phone video OK</span>
+        <span>30–60 sec min</span>
+      </div>
+    </div>
+
+    <div class="card lime">
+      <span class="card-tag">SEO</span>
+      <h2>Listing Optimization</h2>
+      <p class="hook">It may not be showing up when the right people search.</p>
+      <p>We use real platform search data to rewrite your title and description so your listing reaches people ready to book, not just browsing.</p>
+      <p><strong>Zero work on your end</strong> — our team handles every word.</p>
+    </div>
+
+    <div class="card cosmo">
+      <span class="card-tag">Content</span>
+      <h2>Free Blog Post</h2>
+      <p class="hook">Editorial content in front of thousands of active party planners.</p>
+      <p>Lives forever. Permanently drives traffic and gives you something to share on social. Takes just 15 minutes from you.</p>
+      <div class="checklist">
+        <span>1 hero photo</span>
+        <span>Founding story</span>
+        <span>What makes you unique</span>
+        <span>Why great for groups</span>
+      </div>
+    </div>
+
+    <div class="card gold">
+      <span class="card-tag">Social Proof</span>
+      <h2>UGC Collection Tool</h2>
+      <p class="hook">Nothing converts a hesitant guest faster than real people having a great time.</p>
+      <p>We ship a physical placard with a QR code. Guests scan it post-visit and share content automatically. Every booking makes your listing stronger for the next one.</p>
+      <div class="checklist">
+        <span>Request via partner portal</span>
+        <span>We handle shipping</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pricing Callout -->
+  <div class="section-label">Budget Objection</div>
+  <div class="pricing-callout">
+    <div class="price-badge">
+      <div class="amount">$99</div>
+      <div class="period">/month · 3 months</div>
+    </div>
+    <div class="price-details">
+      <h3>Reduced Rate Offer</h3>
+      <p>Drop to $99/month for 3 months so optimizations have time to work without the full cost sitting on your plate. An outside agency would charge $1,000+/month for the same work.</p>
+      <div class="math">↳ Less than $25/week. Less than a tank of gas.</div>
+    </div>
+  </div>
+
+  <!-- Closing Scripts -->
+  <div class="section-label">Closing Scripts</div>
+  <div class="scripts-grid">
+    <div class="script-card hesitant">
+      <div class="script-label">If hesitant</div>
+      <blockquote>"Don't walk away from the interest that's already building. You have people finding you, saving you, clicking through. Let us do the finishing work for you."</blockquote>
+    </div>
+    <div class="script-card after">
+      <div class="script-label">After 3 months question</div>
+      <blockquote>"We check in together based on real results. If it's working, great. If not, at least you gave it a fully optimized, fair shot."</blockquote>
+    </div>
+    <div class="script-card no">
+      <div class="script-label">If they say no</div>
+      <blockquote>"Completely respect that. The offer stands whenever you're ready — just reach out and we'll pick up right where we left off."</blockquote>
+    </div>
+  </div>
+
+</div>
+
+<footer>Batch Partner Success · Internal Use Only</footer>
+
+</body>
+</html>
